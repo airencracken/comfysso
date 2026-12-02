@@ -1,0 +1,27 @@
+[Unit]
+Description=ComfySSO identity provider
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/var/lib/comfysso/dex.json
+
+[Service]
+User=comfysso
+Group=comfysso
+StateDirectory=comfysso
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/comfysso
+Environment=DEX_SESSIONS_ENABLED=true
+ExecStart=/usr/local/bin/comfysso-dex serve dex.json
+Restart=on-failure
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=comfysso
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

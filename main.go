@@ -177,7 +177,13 @@ func writeState(path, issuer string, config map[string]any, clients []client) (e
 	return nil
 }
 
+var version = "0.1.0"
+
 func run(args []string, in io.Reader, out, stderr io.Writer) error {
+	if len(args) == 1 && args[0] == "--version" {
+		_, err := fmt.Fprintln(out, version)
+		return err
+	}
 	if len(args) == 0 || args[0] != "init" && args[0] != "user" {
 		return errors.New("use comfysso init -h to set up the issuer or comfysso user -h to add a user")
 	}

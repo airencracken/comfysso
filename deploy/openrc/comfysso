@@ -1,0 +1,26 @@
+#!/sbin/openrc-run
+
+description="ComfySSO identity provider"
+command="/usr/local/bin/comfysso-dex"
+command_args="serve dex.json"
+command_user="comfysso:comfysso"
+directory="/var/lib/comfysso"
+supervisor="supervise-daemon"
+output_log="/var/log/comfysso.log"
+error_log="/var/log/comfysso.log"
+umask 0077
+
+export DEX_SESSIONS_ENABLED=true
+
+depend() {
+	need net
+}
+
+start_pre() {
+	checkpath --directory --mode 0700 --owner "$command_user" "$directory" || return 1
+	checkpath --file --mode 0600 --owner "$command_user" "$output_log" || return 1
+	if [ ! -f "$directory/dex.json" ]; then
+		eerror "Create /var/lib/comfysso/dex.json with comfysso init before starting."
+		return 1
+	fi
+}

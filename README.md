@@ -4,6 +4,15 @@ Share one sign-in across Overlook, Folkweave, Tidings, Imvault, Witmoot, and Son
 
 Enable shared sign-in for whichever apps you choose. Each app keeps its own members, permissions, data, and local sign-in. Members connect their existing account once per app.
 
+[Comfyware](https://comfyware.org/) · [Project page](https://comfyware.org/comfysso/) · [Help and bugs](https://github.com/airencracken/comfysso/issues) · [Sponsor on Ko-fi](https://ko-fi.com/airencracken)
+
+Current release **[0.1.0](https://github.com/airencracken/comfysso/releases/tag/v0.1.0)** · [Release notes](docs/release-notes.md)
+
+
+## Install
+
+Use the [hosting guide](docs/deployment.md) for Linux archives, Gentoo packages, OpenRC, and systemd.
+
 ## Build from source
 
 The installer is a Go command. Build Dex with Go 1.27 or newer and a C compiler for SQLite. Dex embeds its sign-in pages, so Node and a frontend build are unnecessary. The configuration and session settings below were tested with Dex v2.46.1. [Dex release](https://github.com/dexidp/dex/releases/tag/v2.46.1)
@@ -32,15 +41,6 @@ The command prompts for your central password and creates a new private `comfyss
 ```
 
 Dex listens on loopback port 5556. Put it behind HTTPS using your reverse proxy. The session feature flag is required for browser sign-in to carry across apps. The generated configuration shares sessions across the explicitly registered Comfyware clients. [Caddy example](deploy/Caddyfile.example) [Dex session configuration](https://github.com/dexidp/dex/blob/v2.46.1/config.yaml.dist)
-
-### Gentoo and OpenRC
-
-Install Dex at `/usr/local/bin/dex`. Create an unprivileged `comfysso` user and group. Put the generated directory at `/var/lib/comfysso` and set its ownership to that user. Install [the OpenRC service](deploy/comfysso.openrc) as `/etc/init.d/comfysso` with mode `0755`.
-
-```sh
-rc-service comfysso start
-rc-update add comfysso default
-```
 
 ## Connect accounts
 
