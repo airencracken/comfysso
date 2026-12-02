@@ -1,6 +1,5 @@
-# ComfySSO 0.1.0
+# ComfySSO 0.1.1
 
-- Set up one optional OpenID Connect sign-in for Comfyware apps with Dex and SQLite.
-- Sign in with a password and optionally require TOTP or WebAuthn as a second factor.
-- Connect existing app accounts individually. Each app keeps its local accounts and permissions.
-- Linux archives include the setup command, Dex 2.46.1, and service examples for OpenRC and systemd.
+This maintenance release pins Comfylib 0.11.0 to match the other Comfyware apps. It uses Dex 2.46.1 and the existing SQLite state and client configuration.
+
+On Gentoo, installing from source requires a patched Go 1.27 toolchain and a C compiler for Dex. On stable amd64, see the [overlay instructions](https://github.com/airencracken/comfyware#overlook-and-comfysso) for accepting the Go keyword if needed.

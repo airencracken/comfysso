@@ -6,7 +6,7 @@ Enable shared sign-in for whichever apps you choose. Each app keeps its own memb
 
 [Comfyware](https://comfyware.org/) · [Project page](https://comfyware.org/comfysso/) · [Help and bugs](https://github.com/airencracken/comfysso/issues) · [Sponsor on Ko-fi](https://ko-fi.com/airencracken)
 
-Current release **[0.1.0](https://github.com/airencracken/comfysso/releases/tag/v0.1.0)** · [Release notes](docs/release-notes.md)
+Current release **[0.1.1](https://github.com/airencracken/comfysso/releases/tag/v0.1.1)** · [Release notes](docs/release-notes.md)
 
 
 ## Install
