@@ -1,0 +1,61 @@
+# ComfySSO
+
+Share one sign-in across Overlook, Folkweave, Tidings, Imvault, Witmoot, and Songstead. ComfySSO sets up [Dex](https://dexidp.io/) as your self-hosted OpenID Connect issuer. Dex uses a local SQLite database and a password. You can require TOTP or WebAuthn as a second factor when you set up the issuer.
+
+Enable shared sign-in for whichever apps you choose. Each app keeps its own members, permissions, data, and local sign-in. Members connect their existing account once per app.
+
+## Build from source
+
+The installer is a Go command. Build Dex with Go 1.27 or newer and a C compiler for SQLite. Dex embeds its sign-in pages, so Node and a frontend build are unnecessary. The configuration and session settings below were tested with Dex v2.46.1. [Dex release](https://github.com/dexidp/dex/releases/tag/v2.46.1)
+
+```sh
+go build -o comfysso .
+git clone --depth 1 --branch v2.46.1 https://github.com/dexidp/dex.git dex-source
+(cd dex-source && CGO_ENABLED=1 go build -ldflags '-X main.version=v2.46.1' -o ../dex ./cmd/dex)
+```
+
+## Run the issuer
+
+Choose a stable HTTPS address reachable by your browser and by the app servers. Use the app addresses that you open in your browser. Omit apps you do not want to connect.
+
+```sh
+./comfysso init -issuer https://id.example.org -email you@example.org \
+  -app overlook=https://overlook.example.org -app folkweave=https://folkweave.example.org \
+  -app tidings=https://tidings.example.org -app imvault=https://imvault.example.org \
+  -app witmoot=https://witmoot.example.org -app songstead=https://songstead.example.org
+```
+
+The command prompts for your central password and creates a new private `comfysso-data/` directory. It generates the Dex configuration and a distinct client secret for each selected app. To require a second factor for all clients, add `-second-factor totp` or `-second-factor webauthn` during setup. Sign in to Dex with the email address you supplied.
+
+```sh
+(cd comfysso-data && DEX_SESSIONS_ENABLED=true ../dex serve dex.json)
+```
+
+Dex listens on loopback port 5556. Put it behind HTTPS using your reverse proxy. The session feature flag is required for browser sign-in to carry across apps. The generated configuration shares sessions across the explicitly registered Comfyware clients. [Caddy example](deploy/Caddyfile.example) [Dex session configuration](https://github.com/dexidp/dex/blob/v2.46.1/config.yaml.dist)
+
+### Gentoo and OpenRC
+
+Install Dex at `/usr/local/bin/dex`. Create an unprivileged `comfysso` user and group. Put the generated directory at `/var/lib/comfysso` and set its ownership to that user. Install [the OpenRC service](deploy/comfysso.openrc) as `/etc/init.d/comfysso` with mode `0755`.
+
+```sh
+rc-service comfysso start
+rc-update add comfysso default
+```
+
+## Connect accounts
+
+1. Use builds that include Comfylib 0.10.1 or later. Copy each selected app's generated `<app>.env` values to its private service configuration and restart it. Overlook also needs named users configured.
+2. Sign in locally and use **Account → Community sign-in** or your username menu in Overlook. Connect your ComfySSO identity once.
+3. On future visits, select **Community sign-in**. The issuer asks for your password when you lack an active issuer session. The other apps can use that session as soon as you select Community sign-in there.
+
+Each account can disconnect from **Community sign-in**. An operator can turn the feature off for an app by clearing its three `*_SHARED_*` variables and restarting it. An app sign-out ends only that app's session. Keep your local account available for recovery.
+
+## Manage users and backups
+
+Run `./comfysso user -username sam -email sam@example.org` to generate an entry for the `staticPasswords` array in `dex.json`. Restart Dex after editing the private configuration. To change a password, replace that member's `hash` and keep the same `userID` so existing identity links stay valid.
+
+Back up the state directory and app data while the services are stopped. Keep the issuer address, Dex configuration, and SQLite data together when restoring.
+
+## Verify
+
+`go test -race ./...` checks configuration, private file permissions, and error handling. To include issuer integration tests, set `COMFYSSO_DEX_BIN` to the path of the Dex binary and rerun the tests.

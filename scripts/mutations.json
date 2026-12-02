@@ -1,0 +1,18 @@
+[
+  {
+    "name": "disable Dex browser session sharing",
+    "file": "main.go",
+    "before": "\"ssoSharedWithDefault\": \"all\"",
+    "after": "\"ssoSharedWithDefault\": \"none\"",
+    "package": "./",
+    "run": "^TestInstallerConfiguration$"
+  },
+  {
+    "name": "expose an app client secret to other users",
+    "file": "main.go",
+    "before": "[]byte(settings), 0600",
+    "after": "[]byte(settings), 0644",
+    "package": "./",
+    "run": "^TestInstallerConfiguration$"
+  }
+]

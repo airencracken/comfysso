@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash --noprofile --norc {0}
+
+env:
+  GOWORK: 'off'
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        with:
+          go-version: '1.27.4'
+      - name: Build Dex from source
+        run: |
+          git clone --depth 1 --branch v2.46.1 https://github.com/dexidp/dex.git "$RUNNER_TEMP/dex-source" || exit 1
+          cd "$RUNNER_TEMP/dex-source" || exit 1
+          test "$(git rev-parse HEAD)" = 75eb19238e10fc4750e7efb05a4031b254b04029 || exit 1
+          CGO_ENABLED=1 go build -o "$RUNNER_TEMP/dex" ./cmd/dex
+      - name: Check configuration and SQLite issuer
+        run: |
+          COMFYSSO_DEX_BIN="$RUNNER_TEMP/dex" go test -race ./... || exit 1
+          go vet ./... || exit 1
+          runner=$(go list -m -f '{{.Dir}}' github.com/airencracken/comfylib) || exit 1
+          python3 "$runner/tools/mutate.py" scripts/mutations.json

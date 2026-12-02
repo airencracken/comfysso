@@ -1,0 +1,4 @@
+github.com/airencracken/comfylib v0.10.1 h1:M6ECed62SQ1EyfKgirA3hyMrTayCTbtVzUKrjASvm7Q=
+github.com/airencracken/comfylib v0.10.1/go.mod h1:ZBTLYYWo0uSvs/qN8vL+bNnFyENAX87VsrwWUj/kovY=
+golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=

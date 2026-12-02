@@ -1,0 +1,6 @@
+/bin/
+/comfysso
+/comfysso-data/
+*.env
+dex.json
+dex.db*
