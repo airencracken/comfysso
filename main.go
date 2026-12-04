@@ -177,7 +177,7 @@ func writeState(path, issuer string, config map[string]any, clients []client) (e
 	return nil
 }
 
-var version = "0.1.1"
+var version = "0.1.2"
 
 func run(args []string, in io.Reader, out, stderr io.Writer) error {
 	if len(args) == 1 && args[0] == "--version" {

@@ -6,7 +6,7 @@ Enable shared sign-in for whichever apps you choose. Each app keeps its own memb
 
 [Comfyware](https://comfyware.org/) · [Project page](https://comfyware.org/comfysso/) · [Help and bugs](https://github.com/airencracken/comfysso/issues) · [Sponsor on Ko-fi](https://ko-fi.com/airencracken)
 
-Current release **[0.1.1](https://github.com/airencracken/comfysso/releases/tag/v0.1.1)** · [Release notes](docs/release-notes.md)
+Current release **[0.1.2](https://github.com/airencracken/comfysso/releases/tag/v0.1.2)** · [Release notes](docs/release-notes.md)
 
 
 ## Install
@@ -47,6 +47,12 @@ Dex listens on loopback port 5556. Put it behind HTTPS using your reverse proxy.
 1. Use builds that include Comfylib 0.10.1 or later. Copy each selected app's generated `<app>.env` values to its private service configuration and restart it. Overlook also needs named users configured.
 2. Sign in locally and use **Account → Community sign-in** or your username menu in Overlook. Connect your ComfySSO identity once.
 3. On future visits, select **Community sign-in**. The issuer asks for your password when you lack an active issuer session. The other apps can use that session as soon as you select Community sign-in there.
+
+Each app decides who can join and what members can access. Give a new member
+an invitation from each app they need, or have them join through that app's
+open registration if you enabled it. After their first local sign-in, they can
+link the same ComfySSO identity in every app they use. Issuer accounts are
+created separately with `comfysso user`.
 
 Each account can disconnect from **Community sign-in**. An operator can turn the feature off for an app by clearing its three `*_SHARED_*` variables and restarting it. An app sign-out ends only that app's session. Keep your local account available for recovery.
 
