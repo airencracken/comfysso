@@ -1,5 +1,13 @@
 [
   {
+    "name": "doctor detects the deployed callback mismatch",
+    "file": "doctor.go",
+    "before": "if target.Query().Get(\"redirect_uri\") != address+callbackPath {",
+    "after": "if false && target.Query().Get(\"redirect_uri\") != address+callbackPath {",
+    "package": "./",
+    "run": "^TestDoctorChecksLiveRedirectAndInstalledSettings$"
+  },
+  {
     "name": "disable Dex browser session sharing",
     "file": "main.go",
     "before": "\"ssoSharedWithDefault\": \"all\"",

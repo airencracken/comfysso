@@ -42,6 +42,10 @@ The command prompts for your central password and creates a new private `comfyss
 
 Dex listens on loopback port 5556. Put it behind HTTPS using your reverse proxy. The session feature flag is required for browser sign-in to carry across apps. The generated configuration shares sessions across the explicitly registered Comfyware clients. [Caddy example](deploy/Caddyfile.example) [Dex session configuration](https://github.com/dexidp/dex/blob/v2.46.1/config.yaml.dist)
 
+## Check setup
+
+Run `comfysso doctor --state /path/to/comfysso-data` to check Dex discovery, app health, callback routes, and the redirect advertised by each running app. To check the settings you installed, add `--env overlook=/etc/conf.d/overlook` or the equivalent path for each app. Use `--offline` to check files only. The command reports missing and mismatched setting names and returns a nonzero status when a check fails.
+
 ## Connect accounts
 
 1. Use builds that include Comfylib 0.10.1 or later. Copy each selected app's generated `<app>.env` values to its private service configuration and restart it. Overlook also needs named users configured.

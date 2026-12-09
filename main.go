@@ -184,8 +184,11 @@ func run(args []string, in io.Reader, out, stderr io.Writer) error {
 		_, err := fmt.Fprintln(out, version)
 		return err
 	}
+	if len(args) > 0 && args[0] == "doctor" {
+		return doctor(args[1:], out, stderr)
+	}
 	if len(args) == 0 || args[0] != "init" && args[0] != "user" {
-		return errors.New("use comfysso init -h to set up the issuer or comfysso user -h to add a user")
+		return errors.New("use comfysso init -h to set up the issuer or comfysso user -h to add a user, or comfysso doctor -h to check setup")
 	}
 	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	flags.SetOutput(stderr)
