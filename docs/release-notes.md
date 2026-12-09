@@ -1,5 +1,7 @@
-# ComfySSO 0.1.2
+# ComfySSO 0.1.3
 
-The hosting guide explains how app invitations and ComfySSO work together. Each application applies its own registration rules before a local account can link a shared identity. Dex 2.46.1 remains the packaged issuer.
+Run `comfysso doctor` to check Dex discovery, app health, callback routes, and the redirect each app advertises. Use `--offline` for local configuration checks. The report names missing or mismatched settings without revealing client secrets.
 
-This release uses Comfylib 0.12.0.
+Dex 2.46.1 remains the packaged issuer.
+
+This release uses Comfylib 0.13.0.
