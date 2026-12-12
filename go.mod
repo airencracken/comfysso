@@ -3,6 +3,6 @@ module github.com/airencracken/comfysso
 go 1.26.11
 
 require (
-	github.com/airencracken/comfylib v0.13.0
+	github.com/airencracken/comfylib v0.19.0
 	golang.org/x/crypto v0.59.0
 )

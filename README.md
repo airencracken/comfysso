@@ -6,7 +6,7 @@ Enable shared sign-in for whichever apps you choose. Each app keeps its own memb
 
 [Comfyware](https://comfyware.org/) · [Project page](https://comfyware.org/comfysso/) · [Help and bugs](https://github.com/airencracken/comfysso/issues) · [Sponsor on Ko-fi](https://ko-fi.com/airencracken)
 
-Current release **[0.1.3](https://github.com/airencracken/comfysso/releases/tag/v0.1.3)** · [Release notes](docs/release-notes.md)
+Current release **[0.2.0](https://github.com/airencracken/comfysso/releases/tag/v0.2.0)** · [Release notes](docs/release-notes.md)
 
 
 ## Install
@@ -22,6 +22,19 @@ go build -o comfysso .
 git clone --depth 1 --branch v2.46.1 https://github.com/dexidp/dex.git dex-source
 (cd dex-source && CGO_ENABLED=1 go build -ldflags '-X main.version=v2.46.1' -o ../dex ./cmd/dex)
 ```
+
+## Preview the connections
+
+Run a local check before creating the issuer. Use the same issuer and app
+addresses you plan to pass to `init`.
+
+```sh
+./comfysso plan -issuer https://id.example.org -app tidings=https://reader.example.org -app imvault=https://photos.example.org
+```
+
+The output lists each callback and the shared menu. Add `-apps-only` to print
+just the JSON array for settings such as `TIDINGS_APPS` and `IMVAULT_APPS`.
+This works offline and requires no passwords or existing configuration.
 
 ## Run the issuer
 
