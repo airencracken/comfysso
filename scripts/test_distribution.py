@@ -14,6 +14,11 @@ COMMAND = "/usr/local/bin/comfysso-dex serve dex.json"
 
 
 class DistributionTests(unittest.TestCase):
+    def test_go_toolchain_matches_release_builds(self):
+        for name in ("ci", "release"):
+            workflow = (ROOT / ".github/workflows" / f"{name}.yml").read_text()
+            self.assertEqual(re.findall(r"go-version: '([^']+)'", workflow), ["1.27.5"])
+
     def test_version_and_funding(self):
         self.assertRegex((ROOT / "VERSION").read_text().strip(), r"^\d+\.\d+\.\d+$")
         self.assertEqual((ROOT / ".github/FUNDING.yml").read_text(), "ko_fi: airencracken\n")
